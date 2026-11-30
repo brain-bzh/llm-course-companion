@@ -2,7 +2,9 @@ name: Test companion
 
 # Cost control:
 # - pushes and pull requests run Linux only;
-# - macOS and Windows run weekly and on demand (Actions tab → Run workflow);
+# - macOS runs weekly and on demand (Actions tab → Run workflow);
+# - no native Windows job: the two-rank Gloo tests never passed there, and
+#   students on Windows use WSL2 or the school's Linux machines;
 # - CPU-only PyTorch wheels: the lock file's Linux torch pulls ~3 GB of CUDA
 #   libraries that CPU tests never use;
 # - a newer push cancels the run it supersedes.
@@ -35,10 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["ubuntu-latest","macos-latest","windows-latest"]' || '["ubuntu-latest"]') }}
-    # Native Windows is best effort: students on Windows use WSL2 or the
-    # school's Linux machines. torchrun itself is not supported there.
-    continue-on-error: ${{ matrix.os == 'windows-latest' }}
+        os: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["ubuntu-latest","macos-latest"]' || '["ubuntu-latest"]') }}
     env:
       PYTHONUTF8: "1"
     defaults:

@@ -166,5 +166,4 @@ Distributed tests (marked `distributed`) start real two-rank CPU jobs: the
 helper in `tests/conftest.py` launches the worker processes directly, and
 `tests/test_torchrun_launcher.py` checks the student `torchrun` command once.
 Skip them with `-m "not distributed"` for a quick run. CI installs CPU-only
-PyTorch and runs Linux on every push; macOS and Windows (best effort) run weekly
-and on demand.
+PyTorch and runs Linux on every push; macOS runs weekly and on demand.
